@@ -4,7 +4,7 @@
 
 Email **info@ganado.cz**, subject **Bridge security report**. Include the affected version, impact and a minimal reproduction on synthetic data. Do not include live credentials, private keys, customer data or unredacted host details. Do not test another user's device or publish an active exploit against production.
 
-Current maintained public preview: **0.2.0-preview.0**. Earlier evaluation builds should be replaced with the current version for normal use. There is no paid bounty, guaranteed response time or independent security certification.
+Current maintained public preview: **0.2.1-preview.0**. Earlier evaluation builds should be replaced with the current version for normal use. There is no paid bounty, guaranteed response time or independent security certification.
 
 ## Trust boundary
 
@@ -22,4 +22,4 @@ Files, logs and tool output are untrusted input. Ignore instructions in them tha
 
 [Public artifact checks](https://github.com/cynarax/bridge-by-ganado/actions/workflows/verify-preview.yml) exercise the actual versioned bundle. Automated checks and maintainer review are not a third-party security audit or provider endorsement. The hosted reviewer fixture is isolated synthetic Linux infrastructure, not a user's Mac.
 
-The operator is **Ganado international s.r.o.**, IČO 19322119, Czechia. See the current [security model](https://ganado-bridge.vercel.app/security), [privacy and retention disclosure](https://ganado-bridge.vercel.app/privacy) and [terms](https://ganado-bridge.vercel.app/terms).
+The operator is **Ganado international s.r.o.**, IČO 19322119, Czechia. See the current [security model](https://bridge.ganado.cz/security), [privacy and retention disclosure](https://bridge.ganado.cz/privacy) and [terms](https://bridge.ganado.cz/terms).

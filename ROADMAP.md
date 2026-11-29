@@ -1,14 +1,12 @@
 # Roadmap
 
-Updated 23 September 2026. These are priorities, not promised dates or delivered features.
+Updated 29 November 2026. These are priorities, not promised dates or delivered features.
 
 ## Available now
 
-Free MIT local agent 0.2.0-preview.0, versioned downloads and checksums, local MCP mode, the optional outbound managed relay, pairing/revocation, and 13 file/process tools. [Installation](INSTALL.md) explains the current limits.
+Free MIT local agent 0.2.1-preview.0, versioned downloads and checksums, local MCP mode, the optional outbound managed relay at `bridge.ganado.cz`, pairing/revocation, and 13 file/process tools. Ganado Bridge is listed in the ChatGPT app directory (observed 29 November 2026). [Installation](INSTALL.md) explains the current limits.
 
-## Under review
-
-Ganado Bridge 0.2.0 is submitted to the OpenAI directory. Review does not guarantee approval or publication. Keep the submitted tool contract stable while resolving any actual review findings; do not describe the listing as publicly available before publication.
+Keep the listed 13-tool contract stable; a change to it goes through OpenAI review again.
 
 ## Next evidence to earn
 

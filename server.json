@@ -3,17 +3,17 @@
   "name": "io.github.cynarax/bridge-by-ganado",
   "title": "Ganado Bridge",
   "description": "Local Mac tools plus outbound pairing for the Ganado Bridge managed relay preview.",
-  "version": "0.2.0-preview.0",
+  "version": "0.2.1-preview.0",
   "repository": {
     "url": "https://github.com/cynarax/bridge-by-ganado",
     "source": "github"
   },
-  "websiteUrl": "https://ganado-bridge.vercel.app",
+  "websiteUrl": "https://bridge.ganado.cz",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/cynarax/bridge-by-ganado/releases/download/v0.2.0-preview.0/ganado-bridge-0.2.0-preview.0.mcpb",
-      "fileSha256": "ce45aed48044e6f926658da621bb763b6dc898ec36a81001d7654cdcd9fd0429",
+      "identifier": "https://github.com/cynarax/bridge-by-ganado/releases/download/v0.2.1-preview.0/ganado-bridge-0.2.1-preview.0.mcpb",
+      "fileSha256": "2f72360afd4dd6219c41a3ddd216d178669eb81632e2f4862f519eb4f5b1ad9d",
       "transport": {
         "type": "stdio"
       }

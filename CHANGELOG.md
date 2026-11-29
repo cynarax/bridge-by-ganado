@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1-preview.0 — relay address moves to bridge.ganado.cz, 29 November 2026
+
+- The agent's default relay is now `https://bridge.ganado.cz`; the original Vercel host is retired.
+- A Mac paired on the former host keeps its stored identity: its pairing, polling, results and `disconnect` now go to `bridge.ganado.cz`. `relay.json` is not rewritten.
+- `connect` also prints a one-click link (`https://bridge.ganado.cz/connect-device#…`). Opening it on the same Mac links this Mac in the browser, so ChatGPT's **Connect** ends with **Allow this Mac** instead of typing the code. The plain code still works.
+- `BRIDGE_RELAY_URL` still overrides the relay. The 13 local tools, consent setting and encryption are unchanged.
+- Ganado Bridge is listed in the ChatGPT app directory (observed 29 November 2026).
+
 ## 0.2.0-preview.0 — managed relay technical preview
 
 - Adds opt-in `connect` / `disconnect` commands for the outbound HTTPS managed relay.
