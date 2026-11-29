@@ -1,6 +1,6 @@
 # Set up Ganado Bridge on your Mac
 
-Current bundle: **0.2.0-preview.0**. Two supported preview routes: a local MCP client, or the hosted ChatGPT Developer Mode connection. A public ChatGPT directory listing is under review, not yet approved or published.
+Current bundle: **0.2.0-preview.0**. Two supported preview routes: a local MCP client, or ChatGPT through the Ganado Bridge plugin, which is published in the ChatGPT plugin directory (observed 29 November 2026).
 
 ## Before starting
 
@@ -25,11 +25,7 @@ Do not continue if the checksum fails. This is a ZIP-format MCP bundle, **not a 
    ```
 
 3. Keep the process running. It displays a pairing code valid for 10 minutes. Creating this connection enables the agent to handle owner-authorized file and terminal requests; read [Security](SECURITY.md) first.
-4. In a ChatGPT account that permits Developer Mode, create a remote MCP connection with **OAuth** and the MCP URL:
-
-   ```text
-   https://ganado-bridge.vercel.app/mcp
-   ```
+4. In ChatGPT, open the plugins, find **Ganado Bridge**, install it and press **Connect**. (Another MCP client can instead connect with **OAuth** to `https://bridge.ganado.cz/mcp`.)
 
 5. Enter the code **only on the Ganado Bridge authorization page**, not in chat, GitHub or a support message. Review the access and confirm.
 6. Select the connection in ChatGPT and try the disposable first task below. The correct Mac must stay awake, online and running Bridge.
