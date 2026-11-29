@@ -1,19 +1,19 @@
 # Release and publication status
 
-Last checked: **23 September 2026**.
+Last checked: **29 November 2026**.
 
 | Item | Evidence / state |
 |---|---|
-| Public agent | `0.2.0-preview.0`, released 21 September 2026 |
+| Public agent | `0.2.1-preview.0`: changes only the relay address to `https://bridge.ganado.cz`. `0.2.0-preview.0` was released 21 September 2026 |
 | Licence | MIT, personal and commercial use; third-party dependencies retain their own notices |
 | Local client route | `.mcpb` or manual stdio; existing OS/client permissions apply |
-| Managed route | Outbound HTTPS technical preview; ChatGPT Developer Mode eligibility required |
-| OpenAI directory | Version `0.2.0` submitted 22 September; publisher portal observed **Review** 23 September |
-| Approval / public listing | **Not yet approved or published** |
+| Managed route | Outbound HTTPS preview through `https://bridge.ganado.cz` |
+| OpenAI directory | Version `0.2.0` submitted 22 September 2026; **listed in the ChatGPT app directory** (observed 29 November 2026) |
+| Former relay host | The original Vercel host is retired. Agent 0.2.1 sends a Mac paired there to `bridge.ganado.cz` with the same identity; 0.2.0 needs that update |
 | Purchase requirement | None for the current preview; no managed subscription on sale |
 
-The exact released bundle hash is recorded in [SHA256SUMS](SHA256SUMS). [Archive acceptance](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576354917) passed on macOS and Ubuntu. [MCP Registry publication](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576410071) is a different distribution event from an OpenAI directory listing.
+The exact released bundle hash is recorded in [SHA256SUMS](SHA256SUMS). The [0.2.0 archive acceptance](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576354917) passed on macOS and Ubuntu; 0.2.1 passed the same archive check (`scripts/verify-preview.mjs`) before release. [MCP Registry publication](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576410071) is a different distribution event from an OpenAI directory listing.
 
-Public source/docs can advance without silently replacing the versioned archive. The current MIT notice supersedes earlier evaluation restrictions. `LICENSE` is also supplied beside the release; future builds include it inside the bundle. No artifact bytes or checksum are replaced during review.
+Public source/docs can advance without silently replacing a versioned archive. Each release keeps its own immutable archive and checksum. The current MIT notice supersedes earlier evaluation restrictions; `LICENSE` is included inside the bundle.
 
-The website [status page](https://ganado-bridge.vercel.app/status) distinguishes dated observations from availability promises. Automated tests, stars, clones and downloads are not independent users, paid customers or an uptime SLA.
+The website [status page](https://bridge.ganado.cz/status) distinguishes dated observations from availability promises. Automated tests, stars, clones and downloads are not independent users, paid customers or an uptime SLA.
