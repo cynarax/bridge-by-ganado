@@ -6,15 +6,15 @@
 
 Read the project file. Make the requested change. Run a check and inspect the actual result—without constantly copying files and terminal output into chat.
 
-[Set up on your Mac](https://ganado-bridge.vercel.app/install?utm_source=github) · [How access works](SECURITY.md) · [Release status](RELEASE_STATUS.md) · [Get help](SUPPORT.md)
+[Set up on your Mac](https://bridge.ganado.cz/install?utm_source=github) · [How access works](SECURITY.md) · [Release status](RELEASE_STATUS.md) · [Get help](SUPPORT.md)
 
-**Current release: 0.2.0-preview.0. Free MIT local agent; free hosted technical preview.** The OpenAI listing for version 0.2.0 was submitted on 22 September 2026 and was last observed in **Review** on 23 September. It is **not approved or published** in the ChatGPT directory.
+**Current release: 0.2.0-preview.0. Free MIT local agent; free hosted technical preview.** Version 0.2.0 is **published in the ChatGPT plugin directory** as Ganado Bridge (observed 29 November 2026).
 
 ## Choose your connection
 
 | You use | Setup | What stays on your Mac |
 |---|---|---|
-| ChatGPT with Developer Mode access | Download the agent, run `node bin/bridge.mjs connect`, then pair its short-lived code in the OAuth page | The agent and your files; the Mac must remain awake and connected |
+| ChatGPT | Add Ganado Bridge from ChatGPT’s plugins and press Connect; download the agent, run `node bin/bridge.mjs connect`, then enter its short-lived code on the Ganado Bridge page | The agent and your files; the Mac must remain awake and connected |
 | A desktop AI client with local MCP support | Import the `.mcpb`, or use the generated stdio configuration | The local tool server; your client handles the AI conversation |
 
 ChatGPT plan and workspace eligibility are separate. Bridge requires no AI API key or purchase. It is not a chatbot, a hosted computer or a graphical remote-desktop stream. See the [complete installation instructions](INSTALL.md) before enabling file and terminal access.

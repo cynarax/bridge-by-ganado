@@ -7,8 +7,8 @@ const read=n=>fs.readFileSync(path.join(root,n),'utf8');
 
 test('README identifies Mac users, the Czech operator and both real connection routes',()=>{
  const s=read('README.md');
- for(const phrase of ['Let ChatGPT work on your Mac.','Ganado international s.r.o.','19322119','Developer Mode','0.2.0-preview.0','not approved or published']) assert.ok(s.includes(phrase),phrase);
- assert.doesNotMatch(s,/future managed connection remains an interest list|€19|€29/);
+ for(const phrase of ['Let ChatGPT work on your Mac.','Ganado international s.r.o.','19322119','Add Ganado Bridge from ChatGPT’s plugins','0.2.0-preview.0','published in the ChatGPT plugin directory']) assert.ok(s.includes(phrase),phrase);
+ assert.doesNotMatch(s,/future managed connection remains an interest list|€19|€29|not approved or published|Developer Mode/);
 });
 test('installation no longer denies the existing hosted preview',()=>{
  const s=read('INSTALL.md');
