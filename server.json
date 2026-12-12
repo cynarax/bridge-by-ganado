@@ -13,7 +13,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/cynarax/bridge-by-ganado/releases/download/v0.2.1-preview.0/ganado-bridge-0.2.1-preview.0.mcpb",
-      "fileSha256": "2f72360afd4dd6219c41a3ddd216d178669eb81632e2f4862f519eb4f5b1ad9d",
+      "fileSha256": "2a8cca75c702417f1a1b58da6d62b41fad1f8bbab5f24e3cb65c0ea497aaaa93",
       "transport": {
         "type": "stdio"
       }

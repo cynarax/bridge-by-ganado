@@ -50,7 +50,7 @@ test('source contribution and bug routes do not solicit credentials',()=>{
  assert.match(read('.gitignore'),/relay\.json/);
 });
 test('release checksum, version and registry metadata name the same archive',()=>{
- const sha='2f72360afd4dd6219c41a3ddd216d178669eb81632e2f4862f519eb4f5b1ad9d';
+ const sha='2a8cca75c702417f1a1b58da6d62b41fad1f8bbab5f24e3cb65c0ea497aaaa93';
  assert.equal(read('SHA256SUMS'),sha+'  ganado-bridge-0.2.1-preview.0.mcpb\n');
  assert.equal(JSON.parse(read('agent/package.json')).version,'0.2.1-preview.0');
  const server=JSON.parse(read('server.json'));

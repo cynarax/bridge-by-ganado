@@ -35,7 +35,7 @@ In local-only mode the agent has no Ganado account, usage telemetry or licence c
 
 ## Verify the build
 
-Download the [versioned 0.2.1 bundle](https://github.com/cynarax/bridge-by-ganado/releases/tag/v0.2.1-preview.0) and check [SHA256SUMS](SHA256SUMS). The [0.2.0 artifact acceptance run](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576354917) passed on macOS and Ubuntu; 0.2.1 changes only the relay address and passed the same archive check (`scripts/verify-preview.mjs`) before release. macOS remains the primary supported preview. Those tests do not establish a notarized native app, every desktop-client UI, independent customer adoption or a security certification.
+Download the [versioned 0.2.1 bundle](https://github.com/cynarax/bridge-by-ganado/releases/tag/v0.2.1-preview.0) and check [SHA256SUMS](SHA256SUMS). The [0.2.0 artifact acceptance run](https://github.com/cynarax/bridge-by-ganado/actions/runs/35576354917) passed on macOS and Ubuntu; 0.2.1 moves the relay address, carries the MCP SDK 1.32.2 and zod 4.6.7 updates, and its archive passes the same check (`scripts/verify-preview.mjs`). macOS remains the primary supported preview. Those tests do not establish a notarized native app, every desktop-client UI, independent customer adoption or a security certification.
 
 The released ZIP is immutable. Current source documentation can be newer than the documentation inside that ZIP; the current [MIT licence](LICENSE) also applies to earlier evaluation downloads. See [Release status](RELEASE_STATUS.md) for the exact boundary.
 
