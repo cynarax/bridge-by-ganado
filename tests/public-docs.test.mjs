@@ -7,8 +7,8 @@ const read=n=>fs.readFileSync(path.join(root,n),'utf8');
 
 test('README identifies Mac users, the Czech operator and both real connection routes',()=>{
  const s=read('README.md');
- for(const phrase of ['Let ChatGPT work on your Mac.','Ganado international s.r.o.','19322119','ChatGPT app directory','0.2.1-preview.0','bridge.ganado.cz']) assert.ok(s.includes(phrase),phrase);
- assert.doesNotMatch(s,/future managed connection remains an interest list|€19|€29|not approved or published/);
+ for(const phrase of ['Let ChatGPT work on your Mac.','Ganado international s.r.o.','19322119','Add Ganado Bridge from ChatGPT’s plugins','published in the ChatGPT plugin directory','0.2.1-preview.0','bridge.ganado.cz']) assert.ok(s.includes(phrase),phrase);
+ assert.doesNotMatch(s,/future managed connection remains an interest list|€19|€29|not approved or published|Developer Mode/);
 });
 test('public documents and package metadata no longer point at the retired relay host',()=>{
  const files=['README.md','INSTALL.md','REVIEWER.md','RELEASE_STATUS.md','CHANGELOG.md','SUPPORT.md','GUIDES.md','SECURITY.md','ROADMAP.md','CONTRIBUTING.md','agent/README.md','agent/EVALUATION.md','server.json','scripts/build-preview.mjs','.github/ISSUE_TEMPLATE/config.yml','.github/ISSUE_TEMPLATE/bug.yml'];

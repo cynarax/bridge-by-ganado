@@ -1,6 +1,6 @@
 # Ganado Bridge 0.2 managed-relay reviewer path
 
-Ganado Bridge is listed in the ChatGPT app directory (observed 29 November 2026). Its MCP endpoint is `https://bridge.ganado.cz/mcp`.
+Ganado Bridge is published in the ChatGPT plugin directory (observed 29 November 2026). Its MCP endpoint is `https://bridge.ganado.cz/mcp`.
 
 ## Disposable review environment
 

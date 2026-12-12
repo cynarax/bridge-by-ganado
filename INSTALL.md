@@ -1,6 +1,6 @@
 # Set up Ganado Bridge on your Mac
 
-Current bundle: **0.2.1-preview.0**. Two supported preview routes: the **Ganado Bridge** app in ChatGPT (listed in the ChatGPT app directory, observed 29 November 2026), or a local MCP client.
+Current bundle: **0.2.1-preview.0**. Two supported preview routes: a local MCP client, or ChatGPT through the Ganado Bridge plugin, which is published in the ChatGPT plugin directory (observed 29 November 2026).
 
 ## Before starting
 
@@ -25,11 +25,11 @@ Do not continue if the checksum fails. This is a ZIP-format MCP bundle, **not a 
    ```
 
 3. Keep the process running. It prints a one-click link and a pairing code, both valid for 10 minutes. Creating this connection enables the agent to handle owner-authorized file and terminal requests; read [Security](SECURITY.md) first.
-4. **Easiest:** open the printed `https://bridge.ganado.cz/connect-device#…` link on this Mac, in the browser where you use ChatGPT. It links this Mac and opens the **Ganado Bridge** listing in ChatGPT. Press **Connect**, review the access and choose **Allow this Mac**.
-5. **Or:** in ChatGPT, find **Ganado Bridge** in the app directory and press **Connect**. Enter the printed code **only on the Ganado Bridge authorization page**, not in chat, GitHub or a support message. Review the access and confirm.
+4. **Easiest:** open the printed `https://bridge.ganado.cz/connect-device#…` link on this Mac, in the browser where you use ChatGPT. It links this Mac and opens the **Ganado Bridge** plugin in ChatGPT. Press **Connect**, review the access and choose **Allow this Mac**.
+5. **Or:** in ChatGPT, open the plugins, find **Ganado Bridge**, install it and press **Connect**. Enter the printed code **only on the Ganado Bridge authorization page**, not in chat, GitHub or a support message. Review the access and confirm.
 6. Use Ganado Bridge in a ChatGPT conversation and try the disposable first task below. The correct Mac must stay awake, online and running Bridge.
 
-App availability can depend on your ChatGPT plan and workspace settings. Another remote MCP client with OAuth can use `https://bridge.ganado.cz/mcp` and the same code.
+[Current OpenAI connection documentation](https://developers.openai.com/plugins/deploy/connect-chatgpt). Account/workspace eligibility can differ. Another remote MCP client with OAuth can use `https://bridge.ganado.cz/mcp` and the same code.
 
 ## Route B: a local desktop AI client
 

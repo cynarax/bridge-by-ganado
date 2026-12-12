@@ -8,13 +8,13 @@ Read the project file. Make the requested change. Run a check and inspect the ac
 
 [Set up on your Mac](https://bridge.ganado.cz/install?utm_source=github) · [How access works](SECURITY.md) · [Release status](RELEASE_STATUS.md) · [Get help](SUPPORT.md)
 
-**Current release: 0.2.1-preview.0. Free MIT local agent; free hosted connection preview.** Ganado Bridge is listed in the ChatGPT app directory (observed 29 November 2026). The hosted relay is at `bridge.ganado.cz`; 0.2.1-preview.0 only moves the agent's relay address there, and a Mac paired earlier keeps its identity after updating.
+**Current release: 0.2.1-preview.0. Free MIT local agent; free hosted technical preview.** Version 0.2.0 is **published in the ChatGPT plugin directory** as Ganado Bridge (observed 29 November 2026). The hosted relay is at `bridge.ganado.cz`; 0.2.1-preview.0 only moves the agent's relay address there, and a Mac paired earlier keeps its identity after updating.
 
 ## Choose your connection
 
 | You use | Setup | What stays on your Mac |
 |---|---|---|
-| ChatGPT | Run `node bin/bridge.mjs connect`, open the link it prints, then press **Connect** on **Ganado Bridge** in ChatGPT's app directory (or enter the printed short-lived code on the Ganado Bridge page) | The agent and your files; the Mac must remain awake and connected |
+| ChatGPT | Add Ganado Bridge from ChatGPT’s plugins; run `node bin/bridge.mjs connect`, open the link it prints and press **Connect** (or enter the printed short-lived code on the Ganado Bridge page) | The agent and your files; the Mac must remain awake and connected |
 | A desktop AI client with local MCP support | Import the `.mcpb`, or use the generated stdio configuration | The local tool server; your client handles the AI conversation |
 
 ChatGPT plan and workspace eligibility are separate. Bridge requires no AI API key or purchase. It is not a chatbot, a hosted computer or a graphical remote-desktop stream. See the [complete installation instructions](INSTALL.md) before enabling file and terminal access.
