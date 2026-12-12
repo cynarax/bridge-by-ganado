@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Bridge version
-      placeholder: 0.2.0-preview.0
+      placeholder: 0.2.1-preview.0
     validations:
       required: true
   - type: dropdown
@@ -17,7 +17,7 @@ body:
     attributes:
       label: Connection route
       options:
-        - ChatGPT Developer Mode / managed relay
+        - Ganado Bridge app in ChatGPT / managed relay
         - Local MCPB desktop extension
         - Manual local stdio
     validations:

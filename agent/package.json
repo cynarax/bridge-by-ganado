@@ -1,6 +1,6 @@
 {
   "name": "@ganado/bridge-agent",
-  "version": "0.2.0-preview.0",
+  "version": "0.2.1-preview.0",
   "private": true,
   "type": "module",
   "description": "Local MCP file/process tools with an outbound managed-relay preview client.",

@@ -6,7 +6,11 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 import {decryptJson,encryptJson,generateX25519KeyPair} from './relay-crypto.mjs';
 
-const DEFAULT_RELAY='https://ganado-bridge.vercel.app';
+const DEFAULT_RELAY='https://bridge.ganado.cz';
+// Retired public hosts of this same relay. A Mac paired there keeps its stored
+// identity (relay.json is never rewritten); only its requests go to the relay's
+// current home. Exact origins only, never a pattern.
+const RETIRED_RELAYS=new Map([['https://ganado-bridge.vercel.app',DEFAULT_RELAY]]);
 const cli=fileURLToPath(new URL('../bin/bridge.mjs',import.meta.url));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -15,6 +19,10 @@ export function relayOrigin(value=process.env.BRIDGE_RELAY_URL||DEFAULT_RELAY){
   const loopback=u.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname);
   if(u.username||u.password||u.hash||u.search||(u.protocol!=='https:'&&!loopback))throw new Error('Relay URL must be an HTTPS origin (or local loopback for tests).');
   return u.origin;
+}
+/** Where a paired device's requests go: its stored relay, or the current home of a retired one. */
+export function relayBase(state){
+  return RETIRED_RELAYS.get(state.relay_url)||state.relay_url;
 }
 export function relayStateDir(){
   const value=process.env.BRIDGE_AGENT_STATE_DIR||path.join(os.homedir(),'.local/state/ganado-bridge-agent');
@@ -71,7 +79,7 @@ async function postJson(fetchImpl,url,{deviceToken,body,timeout=30000}={}){
 }
 export async function registerOrPair({fetchImpl=fetch,stateDir=relayStateDir(),relayUrl=relayOrigin()}={}){
   let state=await loadRelayState(stateDir);
-  if(state&&state.relay_url!==relayUrl)throw new Error('This Mac is paired to a different relay. Disconnect it before changing relay URL.');
+  if(state&&relayBase(state)!==relayUrl)throw new Error('This Mac is paired to a different relay. Disconnect it before changing relay URL.');
   if(!state){
     const keys=generateX25519KeyPair();
     const data=await postJson(fetchImpl,relayUrl+'/api/device-register',{body:{name:'My Mac',public_key:keys.public_key}});
@@ -83,7 +91,7 @@ export async function registerOrPair({fetchImpl=fetch,stateDir=relayStateDir(),r
     await saveRelayState(state,stateDir);
     return {state,pairing_code:data.pairing_code,pairing_expires_at:data.pairing_expires_at,new_device:true};
   }
-  const data=await postJson(fetchImpl,relayUrl+'/api/device-pair',{deviceToken:state.device_token,body:{}});
+  const data=await postJson(fetchImpl,relayBase(state)+'/api/device-pair',{deviceToken:state.device_token,body:{}});
   if(!data.pairing_code)throw new Error('Relay did not issue a pairing code.');
   return {state,pairing_code:data.pairing_code,pairing_expires_at:data.pairing_expires_at,new_device:false};
 }
@@ -91,7 +99,7 @@ export async function disconnectRelay({fetchImpl=fetch,stateDir=relayStateDir()}
   const state=await loadRelayState(stateDir);
   if(!state)return {revoked:false,already_absent:true};
   try{
-    await postJson(fetchImpl,state.relay_url+'/api/device-revoke',{deviceToken:state.device_token,body:{}});
+    await postJson(fetchImpl,relayBase(state)+'/api/device-revoke',{deviceToken:state.device_token,body:{}});
   }catch(error){
     if(error.status!==401)throw error;
   }
@@ -116,7 +124,7 @@ export async function handleRelayJob({client,state,job,fetchImpl=fetch}){
   }catch{
     envelope=encryptJson(job.response_public_key,{isError:true,content:[{type:'text',text:'The local Bridge result was too large for the managed relay.'}]});
   }
-  return postJson(fetchImpl,state.relay_url+'/api/device-result',{
+  return postJson(fetchImpl,relayBase(state)+'/api/device-result',{
     deviceToken:state.device_token,
     body:{job_id:job.job_id,lease_token:job.lease_token,result_envelope:envelope},
   });
@@ -130,11 +138,12 @@ function childEnv(){
 }
 export async function connectRelay({fetchImpl=fetch,stateDir=relayStateDir(),relayUrl=relayOrigin(),write=process.stdout.write.bind(process.stdout)}={}){
   const registration=await registerOrPair({fetchImpl,stateDir,relayUrl});
+  const state=registration.state;
   write('Ganado Bridge pairing code: '+registration.pairing_code+'\n');
+  write('Or open this link on this Mac to continue in ChatGPT without typing the code: '+relayBase(state)+'/connect-device#'+encodeURIComponent(registration.pairing_code)+'\n');
   write('Add Ganado Bridge in ChatGPT and enter this code when the browser asks.\n');
   write('Pairing codes expire after 10 minutes. Keep this process running. Ctrl-C disconnects the live session, not the device identity.\n');
-  const state=registration.state;
-  const client=new Client({name:'ganado-bridge-managed-device',version:'0.2.0-preview.0'});
+  const client=new Client({name:'ganado-bridge-managed-device',version:'0.2.1-preview.0'});
   const transport=new StdioClientTransport({
     command:process.execPath,
     args:[cli,'serve','--allow-local-access'],
@@ -149,7 +158,7 @@ export async function connectRelay({fetchImpl=fetch,stateDir=relayStateDir(),rel
   try{
     while(!stopping){
       try{
-        const data=await postJson(fetchImpl,state.relay_url+'/api/device-poll',{deviceToken:state.device_token,body:{},timeout:25000});
+        const data=await postJson(fetchImpl,relayBase(state)+'/api/device-poll',{deviceToken:state.device_token,body:{},timeout:25000});
         if(data.job)await handleRelayJob({client,state,job:data.job,fetchImpl});
       }catch(error){
         if(error.status===401)throw new Error('This Bridge device was revoked. Run ganado-bridge disconnect, then connect again.');

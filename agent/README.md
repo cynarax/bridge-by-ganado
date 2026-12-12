@@ -1,6 +1,6 @@
 # Ganado Bridge — free local evaluation preview
 
-13 MCP tools for checked file edits, bounded reads/search and persistent command polling. macOS first. This 0.2 preview branch also contains an outbound managed-relay client for the Ganado Bridge public-connector work; the ChatGPT listing is not approved or generally released. Read EVALUATION.md before use.
+13 MCP tools for checked file edits, bounded reads/search and persistent command polling. macOS first. This 0.2 preview also contains an outbound managed-relay client (default relay `https://bridge.ganado.cz`) for the Ganado Bridge app in ChatGPT. Read EVALUATION.md before use.
 
 ## Install a desktop bundle
 
@@ -51,4 +51,4 @@ Disable/remove the extension in the host and stop its host-managed process, then
 
 You may voluntarily report a redacted first-task result through the public workflow issue on GitHub. Do not include paths, hostname, credentials, customer data or raw logs. Download counts are not activation counts.
 
-Security/privacy/terms: https://ganado-bridge.vercel.app/security · https://ganado-bridge.vercel.app/privacy · https://ganado-bridge.vercel.app/terms
+Security/privacy/terms: https://bridge.ganado.cz/security · https://bridge.ganado.cz/privacy · https://bridge.ganado.cz/terms
