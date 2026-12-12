@@ -8,7 +8,7 @@ Read the project file. Make the requested change. Run a check and inspect the ac
 
 [Set up on your Mac](https://bridge.ganado.cz/install?utm_source=github) · [How access works](SECURITY.md) · [Release status](RELEASE_STATUS.md) · [Get help](SUPPORT.md)
 
-**Current release: 0.2.1-preview.0. Free MIT local agent; free hosted technical preview.** Version 0.2.0 is **published in the ChatGPT plugin directory** as Ganado Bridge (observed 29 November 2026). The hosted relay is at `bridge.ganado.cz`; 0.2.1-preview.0 only moves the agent's relay address there, and a Mac paired earlier keeps its identity after updating.
+**Current release: 0.2.1-preview.0. Free MIT local agent; free hosted technical preview.** Version 0.2.0 is **published in the ChatGPT plugin directory** as Ganado Bridge (observed 29 November 2026). The hosted relay is at `bridge.ganado.cz`; 0.2.1-preview.0 moves the agent's relay address there and carries the MCP SDK and zod updates; a Mac paired earlier keeps its identity after updating.
 
 ## Choose your connection
 
