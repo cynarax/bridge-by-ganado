@@ -26,8 +26,8 @@
     "selftest": "node bin/bridge.mjs selftest"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.0",
-    "zod": "4.6.5"
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
   },
   "mcpName": "io.github.cynarax/bridge-by-ganado"
 }
